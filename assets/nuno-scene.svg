@@ -1,0 +1,26 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8FC2E6"/>
+      <stop offset="60%" stop-color="#C5D8E8"/>
+      <stop offset="100%" stop-color="#E8DDE5"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A6CAE2" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#8DA8BF" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F9D9E2"/>
+      <stop offset="100%" stop-color="#DDD3E0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect y="500" width="1600" height="400" fill="url(#water)"/>
+  <rect x="0" y="180" width="620" height="340" rx="40" fill="url(#wall)" opacity="0.8"/>
+  <rect x="140" y="240" width="160" height="320" fill="#F8D8D0" opacity="0.65"/>
+  <rect x="300" y="290" width="170" height="270" fill="#F3DCCF" opacity="0.62"/>
+  <rect x="520" y="430" width="440" height="110" fill="#C6C4DD" opacity="0.7"/>
+  <rect x="1220" y="260" width="340" height="290" rx="60" fill="#FFF3D8" opacity="0.7"/>
+  <path d="M800 560C980 540 1200 540 1600 560V720H800V560Z" fill="#E8E1EC" opacity="0.7"/>
+  <ellipse cx="970" cy="660" rx="390" ry="70" fill="#9FC3DA" opacity="0.35"/>
+</svg>
