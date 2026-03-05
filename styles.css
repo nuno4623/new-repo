@@ -26,8 +26,9 @@ body {
   position: fixed;
   inset: 0;
   background-image: linear-gradient(to bottom, rgba(255,255,255,0.08), rgba(214, 226, 239, 0.35)), url("assets/nuno-scene.svg");
-  background-size: cover;
-  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center top;
   z-index: 0;
   overflow: hidden;
 }
@@ -299,86 +300,4 @@ footer {
 
 @media (max-width: 900px) {
   .story-step { grid-template-columns: 1fr; }
-}
-
-
-#doodleField {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  perspective: 1100px;
-  overflow: hidden;
-}
-
-.doodle-prop {
-  position: absolute;
-  width: var(--size, 44px);
-  height: var(--size, 44px);
-  left: 0;
-  top: 0;
-  transform-style: preserve-3d;
-  will-change: transform, opacity;
-  pointer-events: auto;
-  cursor: pointer;
-  transition: opacity 200ms ease;
-}
-
-.doodle-prop::before,
-.doodle-prop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-
-.doodle-prop.sphere {
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #ffe8f2 0%, #f4bfd7 55%, #c8b7c1 100%);
-  box-shadow: inset -9px -8px 12px rgba(115, 90, 105, 0.24), 0 10px 22px rgba(169, 129, 152, 0.2);
-}
-
-.doodle-prop.cube {
-  border-radius: 10px;
-  background: linear-gradient(145deg, #ffd8e7, #cfbcc6);
-  box-shadow: inset -8px -8px 10px rgba(104, 88, 98, 0.22), 0 10px 20px rgba(161, 128, 147, 0.22);
-}
-
-.doodle-prop.heart {
-  width: calc(var(--size, 44px) * 0.92);
-  height: calc(var(--size, 44px) * 0.82);
-  background: linear-gradient(145deg, #ffcfe4, #d6bec8);
-  transform: rotate(-45deg);
-  border-radius: 12px 12px 2px 2px;
-  box-shadow: 0 10px 20px rgba(171, 135, 155, 0.2);
-}
-
-.doodle-prop.heart::before,
-.doodle-prop.heart::after {
-  border-radius: 50%;
-  background: inherit;
-}
-
-.doodle-prop.heart::before {
-  width: 55%;
-  height: 85%;
-  left: 45%;
-  top: 0;
-}
-
-.doodle-prop.heart::after {
-  width: 85%;
-  height: 55%;
-  left: 0;
-  top: -45%;
-}
-
-.doodle-prop.is-popping {
-  animation: popAway 420ms ease forwards;
-}
-
-@keyframes popAway {
-  0% { opacity: 1; filter: blur(0); }
-  60% { opacity: 0.95; transform: scale(1.2) rotate(18deg); }
-  100% { opacity: 0; filter: blur(5px); transform: scale(0.2) rotate(40deg); }
 }
