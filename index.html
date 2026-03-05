@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NUNO studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scene-bg" aria-hidden="true">
+    <div class="cloud-track cloud-track-top"></div>
+    <div class="cloud-track cloud-track-mid"></div>
+    <div class="cloud-reflection"></div>
+    <div class="water-haze"></div>
+  </div>
+  <div id="doodleField" aria-hidden="true"></div>
+
+  <header class="hero">
+    <p class="kicker">MY AI VIDEO MUSEUM</p>
+    <h1>NUNO studio</h1>
+    <p class="subtitle">이제 미리보기 화면에서 제목을 바꾸고, 로컬 영상을 바로 올려서 스타일을 확인할 수 있어요.</p>
+
+    <section class="control-panel" aria-label="전시 편집 패널">
+      <h2>빠른 편집</h2>
+      <div class="control-grid">
+        <label>
+          대표 제목
+          <input id="heroTitleInput" type="text" value="NUNO studio" />
+        </label>
+        <label>
+          대표 소개 문구
+          <input id="heroSubtitleInput" type="text" value="이제 미리보기 화면에서 제목을 바꾸고, 로컬 영상을 바로 올려서 스타일을 확인할 수 있어요." />
+        </label>
+      </div>
+      <p class="control-tip">※ 업로드 파일은 로컬 미리보기에만 반영됩니다(서버 저장 없음).</p>
+    </section>
+
+    <div class="mode-switch" role="tablist" aria-label="전시 모드 전환">
+      <button class="mode-btn active" data-mode="gallery" role="tab" aria-selected="true">갤러리형</button>
+      <button class="mode-btn" data-mode="scroll" role="tab" aria-selected="false">인터랙티브 스크롤</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="gallery" class="mode-panel active" aria-label="갤러리형 전시">
+      <div class="section-title-row">
+        <h2>큐레이션 갤러리</h2>
+        <p>카드를 클릭해 작품 정보를 바로 수정하고, 영상 파일(mp4/webm)을 업로드해 미리보기할 수 있어요.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="video-card" data-editable-card>
+          <div class="video-wrap" data-media-wrap>
+            <iframe src="https://www.youtube.com/embed/jfKfPfyJRdk" title="도시의 새벽" loading="lazy" allowfullscreen data-embed></iframe>
+          </div>
+          <h3 contenteditable="true">도시의 새벽</h3>
+          <p contenteditable="true">네온과 안개가 섞인 미래 도시를 생성형 영상으로 표현한 시퀀스.</p>
+          <span contenteditable="true">#Cyberpunk #Loop</span>
+          <label class="upload-btn">
+            영상 업로드
+            <input type="file" accept="video/mp4,video/webm" data-video-input />
+          </label>
+        </article>
+
+        <article class="video-card" data-editable-card>
+          <div class="video-wrap" data-media-wrap>
+            <iframe src="https://www.youtube.com/embed/21qNxnCS8WU" title="기억의 정원" loading="lazy" allowfullscreen data-embed></iframe>
+          </div>
+          <h3 contenteditable="true">기억의 정원</h3>
+          <p contenteditable="true">사라진 풍경을 AI로 복원하며 감정선을 따라 흐르는 영상 에세이.</p>
+          <span contenteditable="true">#Dreamcore #Narrative</span>
+          <label class="upload-btn">
+            영상 업로드
+            <input type="file" accept="video/mp4,video/webm" data-video-input />
+          </label>
+        </article>
+
+        <article class="video-card" data-editable-card>
+          <div class="video-wrap" data-media-wrap>
+            <iframe src="https://www.youtube.com/embed/rUxyKA_-grg" title="기계와 파도" loading="lazy" allowfullscreen data-embed></iframe>
+          </div>
+          <h3 contenteditable="true">기계와 파도</h3>
+          <p contenteditable="true">유기적 파형과 기계 움직임의 대비를 리듬으로 엮은 실험 작품.</p>
+          <span contenteditable="true">#Abstract #Motion</span>
+          <label class="upload-btn">
+            영상 업로드
+            <input type="file" accept="video/mp4,video/webm" data-video-input />
+          </label>
+        </article>
+      </div>
+    </section>
+
+    <section id="scroll" class="mode-panel" aria-label="인터랙티브 스크롤 전시">
+      <div class="section-title-row">
+        <h2>스크롤 스토리 전시</h2>
+        <p>스크롤마다 컬러 톤과 깊이감이 변하며, 작품의 감정선을 더 강하게 전달합니다.</p>
+      </div>
+
+      <div class="storyline">
+        <article class="story-step" data-accent="#f2b8d0">
+          <div class="story-text">
+            <h3 contenteditable="true">1. 탄생</h3>
+            <p contenteditable="true">아이디어 보드에서 시작된 컨셉이 프롬프트를 통해 첫 장면으로 구현됩니다.</p>
+          </div>
+          <div class="story-media"><iframe src="https://www.youtube.com/embed/BHACKCNDMW8" title="탄생 장면" loading="lazy" allowfullscreen></iframe></div>
+        </article>
+
+        <article class="story-step" data-accent="#d9b0c4">
+          <div class="story-text">
+            <h3 contenteditable="true">2. 변형</h3>
+            <p contenteditable="true">스타일 전환과 리타이밍으로 감정의 밀도를 높이며 내러티브를 확장합니다.</p>
+          </div>
+          <div class="story-media"><iframe src="https://www.youtube.com/embed/lTRiuFIWV54" title="변형 장면" loading="lazy" allowfullscreen></iframe></div>
+        </article>
+
+        <article class="story-step" data-accent="#b7a7b3">
+          <div class="story-text">
+            <h3 contenteditable="true">3. 공명</h3>
+            <p contenteditable="true">사운드와 영상이 맞물려 하나의 감정 파동을 만들며 관람 경험을 마무리합니다.</p>
+          </div>
+          <div class="story-media"><iframe src="https://www.youtube.com/embed/5qap5aO4i9A" title="공명 장면" loading="lazy" allowfullscreen></iframe></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>편집 팁: 원하는 카드에서 제목/설명/태그를 클릭해 수정하고, 업로드 버튼으로 로컬 영상 미리보기를 확인하세요.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
