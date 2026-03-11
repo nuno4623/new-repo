@@ -1,0 +1,5 @@
+project_id = "financial-briefing"
+
+[functions.fetch-briefings]
+verify_jwt = false
+# Deploy this project in APAC (Tokyo/Seoul) for low latency to Korean users.
